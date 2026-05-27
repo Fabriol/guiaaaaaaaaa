@@ -1,0 +1,549 @@
+/* ==========================================================================
+   1. VARIABLES Y RESET GENERAL
+   ========================================================================== */
+:root {
+    --primary-color: #003366;      /* Azul Institucional Principal */
+    --secondary-color: #00509e;    /* Azul Secundario */
+    --bg-color: #f4f6f9;           /* Fondo general de la página */
+    --text-color: #333333;         /* Color de texto base */
+    --border-color: #ced4da;       /* Color de bordes de tablas e inputs */
+    --highlight-color: #fff3cd;    /* Amarillo tenue para marcar preguntas */
+    --danger-color: #dc3545;       /* Rojo para errores de validación */
+    --success-color: #28a745;      /* Verde para validaciones correctas */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   2. TÍTULOS Y ENCABEZADOS DE SECCIÓN
+   ========================================================================== */
+.seccion-titulo {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 20px 0 15px 0;
+    border-radius: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.seccion-titulo:hover {
+    background-color: var(--secondary-color);
+}
+
+.titulo-seccion {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    text-align: center;
+    padding: 12px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+}
+
+.titulo-doble {
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Clases utilitarias de fondo y texto */
+.bg-black { background-color: var(--primary-color) !important; }
+.bg-white { background-color: #ffffff !important; }
+.bg-dark-soft { background-color: #e9ecef !important; }
+.text-white { color: #ffffff !important; }
+.text-dark { color: var(--text-color) !important; }
+
+/* ==========================================================================
+   3. FORMULARIOS Y CONTROLES BÁSICOS
+   ========================================================================== */
+.form-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.input-box {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.95em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(0, 80, 158, 0.1);
+}
+
+input:disabled, textarea:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    color: #6c757d;
+}
+
+/* Modalidad Laboral (Radio Buttons en Grid) */
+.grid-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.selector-item {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.selector-item:hover {
+    background: #e9ecef;
+}
+
+.selector-item input {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.selector-label-card {
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* ==========================================================================
+   4. ESTRUCTURA DE TABLAS (EL NÚCLEO DEL FORMULARIO)
+   ========================================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.85em;
+    background: #ffffff;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    vertical-align: middle;
+}
+
+.cabecera-detalle td, .sub-header th {
+    background-color: #e9ecef;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Utilidades de celdas */
+.centrado, .txt-center { text-align: center; }
+.txt-left { text-align: left; }
+.negrita { font-weight: bold; }
+.text-sm { font-size: 0.9em; }
+
+.p-0 { padding: 0 !important; }
+.p-5 { padding: 5px !important; }
+.p-10 { padding: 10px !important; }
+.pl-5 { padding-left: 10px !important; }
+
+.align-top { vertical-align: top; }
+.align-middle { vertical-align: middle; }
+
+/* Estilos de etiquetas dentro de tablas */
+.celda-etiqueta, .celda-etiqueta-normal {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.celda-etiqueta:hover, .celda-etiqueta-normal:hover {
+    background-color: #e9ecef;
+}
+
+.celda-etiqueta-pequena {
+    background-color: #f8f9fa;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.celda-vacia { background-color: #f4f6f9; border: none; }
+
+/* Inputs invisibles que ocupan toda la celda (para estética de tabla) */
+.input-full {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 8px;
+    background: transparent;
+    border-radius: 0;
+}
+
+.input-full:focus {
+    background: #ffffff;
+    outline: 2px solid var(--secondary-color);
+    outline-offset: -2px;
+}
+
+.input-inline {
+    width: 60px;
+    padding: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    text-align: center;
+    margin-left: 10px;
+}
+
+/* Celdas compuestas (Texto + Input en la misma celda) */
+.compuesta, .celda-compuesta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    height: 100%;
+}
+
+.compuesta input, .celda-compuesta input {
+    flex: 1;
+}
+
+.area-obs {
+    min-height: 40px;
+    margin-top: 5px;
+}
+
+.lbl-obs { font-weight: bold; font-size: 0.9em; }
+
+.director-wrapper, .firma-box {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+}
+
+.input-line {
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Centrar radios en tablas */
+td input[type="radio"] {
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   5. SECCIÓN DE AUTORIZACIÓN Y FIRMA ELECTRÓNICA
+   ========================================================================== */
+.seccion-autorizacion {
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+    margin: 20px 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.titulo-autorizacion {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.cuerpo-autorizacion {
+    padding: 20px;
+    text-align: justify;
+    font-size: 0.95em;
+    line-height: 1.6;
+    background: #ffffff;
+}
+
+.seccion-firma-final {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.bloque-firma {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Diseño del Input de Firma simulando un documento físico */
+.input-container {
+    position: relative;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.input-firma {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    font-size: 1.1em;
+    padding: 10px;
+    background: transparent;
+    transition: border-color 0.3s;
+}
+
+.input-firma:focus {
+    outline: none;
+    border-bottom-color: var(--secondary-color);
+}
+
+.etiqueta-firma {
+    display: block;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-top: 8px;
+    color: #555;
+}
+
+.bloque-cc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.etiqueta-cc { font-weight: bold; }
+.input-cc {
+    width: 150px !important;
+    text-align: center;
+}
+
+/* Sello Generado (Simulación Firma EC) */
+.sello-firma-ec {
+    border: 2px solid var(--primary-color);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fdfdfd;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.firma-detalle { text-align: center; }
+.firma-titulo { font-size: 0.8em; color: #555; display: block; margin-bottom: 5px; }
+.firma-nombre { font-weight: bold; color: var(--primary-color); font-size: 1.2em; }
+.firma-extra { font-size: 0.8em; color: #777; margin-top: 5px; }
+
+/* Botones */
+.btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.btn-submit:hover { background-color: var(--secondary-color); }
+.btn-submit:active { transform: scale(0.98); }
+
+.footer-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #eee;
+}
+
+/* ==========================================================================
+   6. VISTA ESPEJO
+   ========================================================================== */
+.vista-espejo-wrapper {
+    margin-bottom: 30px;
+    border: 3px dashed var(--primary-color);
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 8px;
+}
+
+.hoja-espejo {
+    padding: 40px;
+    background: white;
+    border: 1px solid #ccc;
+    min-height: 400px;
+    font-size: 0.9em;
+    color: #000;
+}
+
+.titulo-espejo { 
+    text-align: center; 
+    color: var(--primary-color); 
+    margin-bottom: 20px; 
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.acciones-espejo {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-accion {
+    padding: 12px 25px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    margin: 0 10px;
+    transition: opacity 0.2s;
+}
+
+.btn-accion:hover { opacity: 0.9; }
+.btn-pdf { background: var(--danger-color); }
+
+#contenidoEspejo p {
+    border-bottom: 1px solid #eee;
+    padding: 5px 0;
+}
+
+/* ==========================================================================
+   7. CLASES DE ESTADO Y VALIDACIÓN (INTERACTIVIDAD JS)
+   ========================================================================== */
+.hidden { display: none !important; }
+
+/* Resaltado de fila al hacer clic */
+.marcada {
+    background-color: var(--highlight-color) !important;
+    transition: background-color 0.3s ease;
+}
+
+/* Celda deshabilitada visualmente */
+.disabled-cell {
+    opacity: 0.6;
+    pointer-events: none;
+    background-color: #f8f9fa;
+}
+
+/* Errores de validación */
+.input-error {
+    border-color: var(--danger-color) !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2) !important;
+    background-color: #fff8f8 !important;
+}
+
+.input-success {
+    border-color: var(--success-color) !important;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2) !important;
+}
+
+.error-msg {
+    color: var(--danger-color);
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-top: 4px;
+    display: block;
+}
+
+/* ==========================================================================
+   8. ESTILOS PARA IMPRESIÓN Y EXPORTACIÓN PDF
+   ========================================================================== */
+@media print {
+    /* Ocultar elementos interactivos que no van en el papel */
+    .no-print { display: none !important; }
+    
+    /* Resetear contenedor para usar todo el ancho de la hoja */
+    body { background: white; padding: 0; margin: 0; }
+    .container { box-shadow: none; padding: 0; max-width: 100%; margin: 0; }
+    
+    /* Mostrar solo la hoja espejo si se imprime directamente */
+    .vista-espejo-wrapper { border: none; padding: 0; margin: 0; }
+    .hoja-espejo { border: none; padding: 0; }
+    
+    /* Adaptar colores para ahorro de tinta y nitidez */
+    .seccion-titulo, .titulo-seccion, .bg-black {
+        background-color: #e9ecef !important;
+        color: black !important;
+        border: 1px solid #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    /* Forzar bordes negros en tablas (si alguna tabla quedara visible) */
+    table, th, td { border: 1px solid #000 !important; }
+    
+    /* Simplificar inputs para que parezcan líneas o texto plano */
+    input:disabled, textarea:disabled { background-color: transparent !important; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="email"], textarea {
+        border: none;
+        border-bottom: 1px solid #000;
+        border-radius: 0;
+        padding: 4px 0;
+        background: transparent !important;
+    }
+    
+    .input-full { border-bottom: none; }
+    
+    /* Asegurar que las celdas deshabilitadas se vean normales en papel */
+    .disabled-cell { opacity: 1; }
+    .marcada { background-color: transparent !important; }
+}

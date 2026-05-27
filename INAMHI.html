@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario INAMHI - Paz y Salvo Institucional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="vista-espejo-wrapper no-print">
+            <div id="hojaEspejo" class="hoja-espejo">
+                <h2 class="titulo-espejo">DOCUMENTO: PAZ Y SALVO INSTITUCIONAL</h2>
+                <div id="contenidoEspejo"><em>Empiece a llenar el formulario para ver la vista previa aquí...</em></div>
+            </div>
+            
+            <div class="acciones-espejo">
+                <button onclick="window.print()" class="btn-accion">🖨️ IMPRIMIR</button>
+                <button onclick="generarPDF()" class="btn-accion btn-pdf">📄 DESCARGAR PDF</button>
+            </div>
+        </div>
+
+        <hr class="no-print" style="margin: 40px 0; border: 1px solid #ced4da;">
+
+        <form id="formPazSalvo" onsubmit="validarEnvio(event)" novalidate>
+
+            <div class="seccion-titulo" onclick="marcarPregunta(this)">DATOS PERSONALES</div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label onclick="marcarPregunta(this)">Nombres y Apellidos</label>
+                    <input type="text" name="nombres" required placeholder="Nombres completos" minlength="5">
+                </div>
+                <div class="input-box">
+                    <label onclick="marcarPregunta(this)">Cédula / Pasaporte</label>
+                    <input type="text" name="identificacion" required pattern="\d{10,13}"
+                        title="Ingrese entre 10 y 13 dígitos numéricos" placeholder="Solo números">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label onclick="marcarPregunta(this)">Modalidad Laboral</label>
+                    <div class="grid-selector">
+                        <div class="selector-item">
+                            <input type="radio" name="mod" id="m1" value="permanente" required>
+                            <label for="m1" class="selector-label-card">NOMBRAMIENTO PERMANENTE</label>
+                        </div>
+                        <div class="selector-item">
+                            <input type="radio" name="mod" id="m2" value="provisional">
+                            <label for="m2" class="selector-label-card">NOMBRAMIENTO PROVISIONAL</label>
+                        </div>
+                        <div class="selector-item">
+                            <input type="radio" name="mod" id="m3" value="ocasional">
+                            <label for="m3" class="selector-label-card">CONTRATO OCASIONAL</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-titulo" onclick="marcarPregunta(this)">CONTACTO</div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label onclick="marcarPregunta(this)">Correo Electrónico</label>
+                    <input type="email" name="email1" required placeholder="usuario@ejemplo.com">
+                </div>
+                <div class="input-box">
+                    <label onclick="marcarPregunta(this)">Número Celular</label>
+                    <input type="text" name="num_celular" required pattern="09\d{8}"
+                        title="Formato: 09XXXXXXXX (10 dígitos)" placeholder="Ej: 0997088926">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label onclick="marcarPregunta(this)">Dirección Domiciliaria</label>
+                    <textarea name="direccion" required
+                        placeholder="Calle principal, secundaria y número de casa"></textarea>
+                </div>
+            </div>
+
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR DATOS PERSONALES</button>
+            </div>
+        </form>
+
+        <br>
+
+        <form id="formDireccion" onsubmit="validarEnvio(event)" novalidate>
+
+            <table class="tabla-seccion">
+                <thead>
+                    <tr>
+                        <th colspan="5" class="titulo-seccion" onclick="marcarPregunta(this)">
+                            DATOS DE LA DIRECCIÓN / UNIDAD QUE PRESTÓ SUS SERVICIOS
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="celda-etiqueta col-15" onclick="marcarPregunta(this)">LUGAR DE TRABAJO:
+                        </td>
+                        <td class="celda-etiqueta-normal col-25">PLANTA CENTRAL</td>
+                        <td class="centrado col-5">
+                            <input type="radio" name="lugar_trabajo" value="planta" required>
+                        </td>
+                        <td class="celda-etiqueta col-20" onclick="marcarPregunta(this)">DIRECCIÓN / UNIDAD:</td>
+                        <td class="celda-input col-35">
+                            <input type="text" name="direccion_unidad" required placeholder="Ingrese unidad...">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="celda-etiqueta-normal">PROCESOS DESCONCENTRADOS</td>
+                        <td class="centrado">
+                            <input type="radio" name="lugar_trabajo" value="procesos">
+                        </td>
+                        <td class="celda-etiqueta" onclick="marcarPregunta(this)">CARGO DESEMPEÑADO:</td>
+                        <td class="celda-input">
+                            <input type="text" name="cargo" required placeholder="Cargo actual...">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="celda-vacia"></td>
+                        <td class="celda-etiqueta" onclick="marcarPregunta(this)">GRUPO OCUPACIONAL:</td>
+                        <td class="celda-input">
+                            <input type="text" name="grupo" required placeholder="Ej: Servidor Público 4">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="tabla-seccion tabla-unida">
+                <tr class="cabecera-detalle">
+                    <td class="centrado negrita col-28">DETALLE</td>
+                    <td class="centrado negrita col-4">SI</td>
+                    <td class="centrado negrita col-4">NO</td>
+                    <td class="centrado negrita col-28">DETALLE</td>
+                    <td class="centrado negrita col-4">SI</td>
+                    <td class="centrado negrita col-4">NO</td>
+                    <td class="centrado negrita col-14">NOMBRE RESPONSABLE</td>
+                    <td class="centrado negrita col-14">FIRMA</td>
+                </tr>
+                <tr>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">ENTREGA INFORME DE FIN DE GESTIÓN
+                        CON DETALLE DE ACTIVIDADES...</td>
+                    <td class="centrado"><input type="radio" name="informe_gestion" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="informe_gestion" value="no"></td>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">ENTREGA LOS TRÁMITES ASIGNADOS EN
+                        EL SISTEMA QUIPUX...</td>
+                    <td class="centrado"><input type="radio" name="tramites" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="tramites" value="no"></td>
+                    <td class="celda-input"><input type="text" name="resp_1" placeholder="Nombre"></td>
+                    <td class="celda-input"><input type="text" name="firma_1" placeholder="Firma"></td>
+                </tr>
+                <tr>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">FE DE PRESENTACIÓN DE LA ENTREGA EN
+                        RECEPCIÓN DE DOCUMENTOS...</td>
+                    <td class="centrado"><input type="radio" name="recepcion" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="recepcion" value="no"></td>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">TIENE ASIGNADO CLAVES DE ACCESO EN
+                        SU UNIDAD</td>
+                    <td class="centrado"><input type="radio" name="claves_acceso" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="claves_acceso" value="no"></td>
+                    <td class="celda-input"><input type="text" name="resp_2" placeholder="Nombre"></td>
+                    <td class="celda-input"><input type="text" name="firma_2" placeholder="Firma"></td>
+                </tr>
+                <tr>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">REALIZA LA ENTREGA DE ARCHIVO DE LA
+                        DOCUMENTACIÓN FÍSICA Y DIGITAL</td>
+                    <td class="centrado"><input type="radio" name="archivo" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="archivo" value="no"></td>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">REALIZÓ ACTA ENTREGA DE CLAVES DE
+                        SU UNIDAD</td>
+                    <td class="centrado"><input type="radio" name="acta_claves" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="acta_claves" value="no"></td>
+                    <td class="celda-input"><input type="text" name="resp_3" placeholder="Nombre"></td>
+                    <td class="celda-input"><input type="text" name="firma_3" placeholder="Firma"></td>
+                </tr>
+                <tr>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">ES ADMINISTRADOR DE CONTRATO</td>
+                    <td class="centrado"><input type="radio" name="admin_contrato_dir" value="si" required></td>
+                    <td class="centrado"><input type="radio" name="admin_contrato_dir" value="no"></td>
+                    <td colspan="5" class="celda-input celda-observacion">
+                        <span class="negrita etiqueta-interna">Observación:</span>
+                        <textarea name="observacion" placeholder="Escriba aquí sus observaciones..."></textarea>
+                    </td>
+                </tr>
+            </table>
+
+            <table class="tabla-seccion tabla-unida">
+                <tr>
+                    <td class="celda-etiqueta-normal col-36" onclick="marcarPregunta(this)">DESCRIPCIÓN DEL CONTRATO
+                    </td>
+                    <td class="celda-input" colspan="3">
+                        <input type="text" name="desc_contrato" placeholder="Solo si es administrador de contrato">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">NÚMERO DE MEMORANDO DESIGNACIÓN DE
+                        NUEVO ADMINISTRADOR</td>
+                    <td class="celda-input col-36">
+                        <input type="text" name="num_memo" placeholder="Memo N°...">
+                    </td>
+                    <td class="celda-etiqueta-pequena col-14" onclick="marcarPregunta(this)">NOMBRE Y CARGO DEL SERVIDOR
+                        QUE RECIBE TRÁMITES</td>
+                    <td class="celda-input col-14">
+                        <input type="text" name="servidor_tramites" placeholder="Responsable">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">NOMBRE Y CARGO DEL JEFE INMEDIATO
+                    </td>
+                    <td class="celda-input">
+                        <input type="text" name="jefe_inmediato" required placeholder="Jefe de Unidad">
+                    </td>
+                    <td class="celda-etiqueta-pequena negrita" onclick="marcarPregunta(this)">FIRMA</td>
+                    <td class="celda-input">
+                        <input type="text" name="firma_servidor" placeholder="Firma digital/física">
+                    </td>
+                </tr>
+            </table>
+            
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR DIRECCIÓN / UNIDAD</button>
+            </div>
+        </form>
+        
+        <br>
+        
+        <form id="formGestionAdmin" onsubmit="validarEnvio(event)" novalidate>
+
+            <div class="seccion-reporte">
+                <table class="tabla-seccion">
+                    <thead>
+                        <tr>
+                            <th colspan="8" class="seccion-titulo titulo-doble" onclick="marcarPregunta(this)">
+                                DIRECCIÓN ADMINISTRATIVA FINANCIERA<br>GESTIÓN ADMINISTRATIVA
+                            </th>
+                        </tr>
+                        <tr class="cabecera-detalle">
+                            <td class="centrado negrita col-22">DETALLE</td>
+                            <td class="centrado negrita col-3">SI</td>
+                            <td class="centrado negrita col-3">NO</td>
+                            <td class="centrado negrita col-22">DETALLE / REFERENCIA</td>
+                            <td colspan="2" class="centrado negrita">ACCIÓN / VALOR</td>
+                            <td class="centrado negrita col-22">NOMBRE RESPONSABLE</td>
+                            <td class="centrado negrita col-22">FIRMA</td>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">¿ES ADMINISTRADOR DE
+                                CONTRATO?</td>
+                            <td class="centrado">
+                                <div class="selector-mini">
+                                    <input type="radio" name="admin_contrato" id="ac_si" value="si" required>
+                                </div>
+                            </td>
+                            <td class="centrado">
+                                <div class="selector-mini">
+                                    <input type="radio" name="admin_contrato" id="ac_no" value="no">
+                                </div>
+                            </td>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">¿REALIZÓ LA ENTREGA DEL
+                                INFORME?</td>
+                            <td class="centrado">
+                                <input type="radio" name="entrega_informe" value="si" id="ei_si">
+                            </td>
+                            <td class="centrado">
+                                <input type="radio" name="entrega_informe" value="no" id="ei_no">
+                            </td>
+                            <td class="celda-input"><input type="text" name="resp_admin" placeholder="Nombre" required>
+                            </td>
+                            <td class="celda-input"><input type="text" name="firma_admin" placeholder="Firma"></td>
+                        </tr>
+
+                        <tr>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">¿ENTREGÓ BIENES MUEBLES Y
+                                EQUIPOS?</td>
+                            <td class="centrado">
+                                <input type="radio" name="entrega_bienes" value="si" required>
+                            </td>
+                            <td class="centrado">
+                                <input type="radio" name="entrega_bienes" value="no">
+                            </td>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">NÚMERO DE ACTA</td>
+                            <td colspan="2" class="celda-input">
+                                <input type="text" id="num_acta" name="num_acta" placeholder="N° Acta">
+                            </td>
+                            <td class="celda-input"><input type="text" name="resp_bienes" placeholder="Nombre" required>
+                            </td>
+                            <td class="celda-input"><input type="text" name="firma_bienes" placeholder="Firma"></td>
+                        </tr>
+
+                        <tr>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">¿TIENE VALORES PENDIENTES
+                                POR DEDUCIBLES?</td>
+                            <td class="centrado">
+                                <input type="radio" name="pendientes_deducibles" value="si" required
+                                    onclick="toggleField('valor_deducible', true)">
+                            </td>
+                            <td class="centrado">
+                                <input type="radio" name="pendientes_deducibles" value="no"
+                                    onclick="toggleField('valor_deducible', false)">
+                            </td>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">VALOR A DESCONTAR:</td>
+                            <td colspan="2" class="celda-input disabled-cell">
+                                <input type="number" id="valor_deducible" name="valor_deducible" class="input-dinamico"
+                                    disabled step="0.01" placeholder="0.00">
+                            </td>
+                            <td class="celda-input"><input type="text" name="resp_deducibles" placeholder="Nombre"
+                                    required></td>
+                            <td class="celda-input"><input type="text" name="firma_deducibles" placeholder="Firma"></td>
+                        </tr>
+
+                        <tr>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">¿TIENE PASAJES AÉREOS POR
+                                JUSTIFICAR?</td>
+                            <td class="centrado">
+                                <input type="radio" name="pasajes_aereos" value="si" required
+                                    onclick="toggleField('valor_pasajes', true)">
+                            </td>
+                            <td class="centrado">
+                                <input type="radio" name="pasajes_aereos" value="no"
+                                    onclick="toggleField('valor_pasajes', false)">
+                            </td>
+                            <td class="celda-etiqueta-normal" onclick="marcarPregunta(this)">VALOR A DESCONTAR:</td>
+                            <td colspan="2" class="celda-input disabled-cell">
+                                <input type="number" id="valor_pasajes" name="valor_pasajes" class="input-dinamico"
+                                    disabled step="0.01" placeholder="0.00">
+                            </td>
+                            <td class="celda-input"><input type="text" name="resp_pasajes" placeholder="Nombre"
+                                    required></td>
+                            <td class="celda-input"><input type="text" name="firma_pasajes" placeholder="Firma"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR GESTIÓN ADMINISTRATIVA</button>
+            </div>
+        </form>
+        <br>
+        
+        <form id="formTIC" onsubmit="validarEnvio(event)" novalidate>
+            <table class="tabla-tic">
+                <thead>
+                    <tr>
+                        <th colspan="11" class="titulo-seccion" onclick="marcarPregunta(this)">
+                            GESTIÓN DE TECNOLOGÍAS DE LA INFORMACIÓN Y COMUNICACION
+                        </th>
+                    </tr>
+                    <tr class="sub-header">
+                        <th colspan="9">DETALLE</th>
+                        <th>NOMBRE RESPONSABLE</th>
+                        <th>FIRMA RESPONSABLE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿SE REALIZÓ LA VERIFICACIÓN DEL EQUIPO INFORMÁTICO?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="tic_equipo" value="si" required></td>
+                        <td colspan="6" rowspan="2" class="p-0 align-top">
+                            <div class="compuesta">
+                                <span class="lbl-obs">Observación:</span>
+                                <textarea name="obs_equipo" class="input-full area-obs"></textarea>
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_equipo"
+                                placeholder="Nombre"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_equipo"
+                                placeholder="Firma"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="tic_equipo" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿TIENE ACCESO A IP FIJA WI-FI Y/O MOVIL?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="tic_ip" value="si" required></td>
+                        <td colspan="4" rowspan="2" class="txt-left pl-5 align-middle" onclick="marcarPregunta(this)">
+                            ¿SE REALIZÓ LA LIBERACIÓN?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="tic_lib" value="si" required></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_ip"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_ip"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="tic_ip" value="no"></td>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="tic_lib" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            RETIRO DE CONTROL DE ACCESO (CONTRASEÑAS)
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="tic_acceso" value="si" required></td>
+                        <td colspan="4" rowspan="2" class="txt-left pl-5 align-middle" onclick="marcarPregunta(this)">
+                            ENTREGA DEL BACKUP GENERADO (RUTA)
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="tic_backup" value="si" required></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_acceso"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_acceso"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="tic_acceso" value="no"></td>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="tic_backup" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" rowspan="4" class="txt-left pl-5 align-middle" onclick="marcarPregunta(this)">
+                            ¿SE REALIZÓ EL CIERRE DE LAS CUENTAS?
+                        </td>
+                        <td rowspan="2" class="txt-left pl-5 align-middle">CORREO INSTITUCIONAL</td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="cta_correo" value="si" required></td>
+                        <td rowspan="4" class="txt-left pl-5 align-middle bg-dark-soft">eSIGEF<br>SPRYN<br>eSByE</td>
+                        <td rowspan="2" class="txt-center negrita">SI</td>
+                        <td rowspan="2" class="celda-radio"><input type="radio" name="cta_esigef" value="si" required>
+                        </td>
+                        <td rowspan="4" class="p-0"><input type="text" class="input-full" name="resp_cuentas"></td>
+                        <td rowspan="4" class="p-0"><input type="text" class="input-full" name="firma_cuentas"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="cta_correo" value="no"></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5 align-middle">QUIPUX</td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="cta_quipux" value="si" required></td>
+                        <td rowspan="2" class="txt-center negrita">NO</td>
+                        <td rowspan="2" class="celda-radio"><input type="radio" name="cta_esigef" value="no"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="cta_quipux" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿ENTREGA Y DESACTIVACIÓN DE TARJETA DE ACCESO?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="tic_tarjeta" value="si" required></td>
+                        <td colspan="6" rowspan="2" class="p-0 align-top">
+                            <div class="compuesta">
+                                <span class="lbl-obs">Observación:</span>
+                                <textarea name="obs_tarjeta" class="input-full area-obs"></textarea>
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_tarjeta"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_tarjeta"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="tic_tarjeta" value="no"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR GESTIÓN TIC</button>
+            </div>
+        </form>
+        <br>
+        
+        <form id="formFinanciera" onsubmit="validarEnvio(event)" novalidate>
+            <table class="tabla-fin">
+                <thead>
+                    <tr>
+                        <th colspan="7" class="bg-black text-white title-main" onclick="marcarPregunta(this)">
+                            GESTIÓN FINANCIERA
+                        </th>
+                    </tr>
+                    <tr>
+                        <th colspan="5" class="bg-white">DETALLE</th>
+                        <th class="bg-white">NOMBRE RESPONSABLE</th>
+                        <th class="bg-white">FIRMA RESPONSABLE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿TIENE VALORES PENDIENTES DE PAGO POR SALDOS CONTABLES? (VIÁTICOS, CAJA CHICA, PASAJES)
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_saldos" value="si" required
+                                onclick="toggleField('val_saldos', true); toggleField('obs_saldos', true)"></td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>VALOR A DESCONTAR:</span>
+                                <input type="number" id="val_saldos" name="val_saldos" disabled placeholder="0.00">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>OBSERVACIÓN:</span>
+                                <input type="text" id="obs_saldos" name="obs_saldos" disabled placeholder="Detalle...">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_saldos"
+                                placeholder="Nombre"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_saldos"
+                                placeholder="Firma"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_saldos" value="no"
+                                onclick="toggleField('val_saldos', false); toggleField('obs_saldos', false)"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿TIENE VALORES PENDIENTES DE PAGO POR ANTICIPO DE SUELDOS?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_anticipo" value="si" required
+                                onclick="toggleField('val_anticipo', true); toggleField('obs_anticipo', true)"></td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>VALOR A DESCONTAR:</span>
+                                <input type="number" id="val_anticipo" name="val_anticipo" disabled placeholder="0.00">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>OBSERVACIÓN:</span>
+                                <input type="text" id="obs_anticipo" name="obs_anticipo" disabled
+                                    placeholder="Detalle...">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_anticipo"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_anticipo"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_anticipo" value="no"
+                                onclick="toggleField('val_anticipo', false); toggleField('obs_anticipo', false)"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿TIENE VALORES PENDIENTES DE PAGO POR RECUPERACIÓN DE VALORES?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_recup" value="si" required
+                                onclick="toggleField('val_recup', true); toggleField('obs_recup', true)"></td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>VALOR A DESCONTAR:</span>
+                                <input type="number" id="val_recup" name="val_recup" disabled placeholder="0.00">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>OBSERVACIÓN:</span>
+                                <input type="text" id="obs_recup" name="obs_recup" disabled placeholder="Detalle...">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_recup"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_recup"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_recup" value="no"
+                                onclick="toggleField('val_recup', false); toggleField('obs_recup', false)"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-left pl-5" onclick="marcarPregunta(this)">
+                            ¿TIENE VALORES PENDIENTES DE PAGO DEVOLUCIÓN DE MUEBLES Y EQUIPOS?
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_muebles" value="si" required
+                                onclick="toggleField('val_muebles', true); toggleField('obs_muebles', true)"></td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>VALOR A DESCONTAR:</span>
+                                <input type="number" id="val_muebles" name="val_muebles" disabled placeholder="0.00">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0 align-top disabled-cell">
+                            <div class="compuesta">
+                                <span>OBSERVACIÓN:</span>
+                                <input type="text" id="obs_muebles" name="obs_muebles" disabled placeholder="Detalle...">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_muebles"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_muebles"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="txt-center p-0"><input type="radio" name="fin_muebles" value="no"
+                                onclick="toggleField('val_muebles', false); toggleField('obs_muebles', false)"></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" class="txt-center negrita p-5" onclick="marcarPregunta(this)">
+                            NOMBRE DEL/LA DIRECTOR/A ADMINISTRATIVO/A FINANCIERO/A
+                        </td>
+                        <td colspan="2" class="p-0">
+                            <input type="text" class="input-full txt-center" name="nombre_director" required
+                                placeholder="Nombre completo">
+                        </td>
+                        <td colspan="2" class="p-0">
+                            <div class="compuesta firma-box">
+                                <span class="negrita txt-center">FIRMA</span>
+                                <input type="text" class="input-full" name="firma_director"
+                                    placeholder="Firma digital/física">
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR GESTIÓN FINANCIERA</button>
+            </div>
+        </form>
+        <br>
+        
+        <form id="formSeguridad" onsubmit="validarEnvio(event)" novalidate>
+
+            <table class="tabla-seccion">
+                <thead>
+                    <tr>
+                        <th colspan="8" class="titulo-seccion" onclick="marcarPregunta(this)">
+                            SEGURIDAD DE LA INFORMACIÓN
+                        </th>
+                    </tr>
+                    <tr>
+                        <th colspan="6" class="bg-white text-dark centrado col-detalle">
+                            Detalle: (Acuerdo Ministerial 166 Esquema Gubernamental de Seguridad de la Información EGSI)
+                        </th>
+                        <th class="centrado negrita bg-white text-dark col-nombre">NOMBRE RESPONSABLE</th>
+                        <th class="centrado negrita bg-white text-dark col-firma">FIRMA RESPONSABLE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="celda-etiqueta-normal centrado" onclick="marcarPregunta(this)">
+                            ARCHIVOS DIGITALES
+                        </td>
+                        <td class="centrado negrita col-si-no">SI</td>
+                        <td class="celda-radio"><input type="radio" name="seg_digitales" value="si" required></td>
+                        <td rowspan="2" class="celda-etiqueta-normal centrado" onclick="marcarPregunta(this)">
+                            ENTREGA COPIA DE INFORME DE<br>ACTIVIDADES
+                        </td>
+                        <td class="centrado negrita col-si-no">SI</td>
+                        <td class="celda-radio"><input type="radio" name="seg_informe" value="si" required></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_seg_1"
+                                placeholder="Nombre"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_seg_1"
+                                placeholder="Firma"></td>
+                    </tr>
+                    <tr>
+                        <td class="centrado negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="seg_digitales" value="no"></td>
+                        <td class="centrado negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="seg_informe" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="celda-etiqueta-normal centrado" onclick="marcarPregunta(this)">
+                            ARCHIVOS FÍSICOS
+                        </td>
+                        <td class="centrado negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="seg_fisicos" value="si" required></td>
+                        <td rowspan="2" class="celda-etiqueta-normal centrado" onclick="marcarPregunta(this)">
+                            VERIFICACIÓN DE LA INFORMACIÓN<br>INSTITUCIONAL
+                        </td>
+                        <td class="centrado negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="seg_verificacion" value="si" required></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_seg_2"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_seg_2"></td>
+                    </tr>
+                    <tr>
+                        <td class="centrado negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="seg_fisicos" value="no"></td>
+                        <td class="centrado negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="seg_verificacion" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" class="celda-etiqueta-normal negrita p-10">
+                            NOMBRE DEL OFICIAL DE SEGURIDAD INSTITUCIONAL
+                        </td>
+                        <td colspan="3" class="p-0">
+                            <input type="text" class="input-full" name="nombre_oficial" required
+                                placeholder="Escriba nombre completo">
+                        </td>
+                        <td class="celda-etiqueta-normal negrita centrado">
+                            FIRMA
+                        </td>
+                        <td class="p-0">
+                            <input type="text" class="input-full" name="firma_oficial" placeholder="...">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR SEGURIDAD</button>
+            </div>
+        </form>
+        <br>
+        
+        <form id="formRRHH" onsubmit="validarEnvio(event)" novalidate>
+            <table class="tabla-rrhh">
+                <thead>
+                    <tr>
+                        <th colspan="8" class="bg-black text-white title-main" onclick="marcarPregunta(this)">
+                            DIRECCIÓN DE ADMINISTRACIÓN DE RECURSOS HUMANOS
+                        </th>
+                    </tr>
+                    <tr>
+                        <th colspan="6" class="bg-white">DETALLE</th>
+                        <th class="bg-white">NOMBRE RESPONSABLE</th>
+                        <th class="bg-white">FIRMA RESPONSABLE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            EL RESPONSABLE DE CAPACITACION CERTIFICA QUE EL SERVIDOR SALIENTE:
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_cap" value="si" required></td>
+                        <td rowspan="2" colspan="3" class="txt-center">DEVENGÓ LOS CURSOS RECIBIDOS EN LA INSTITUCIÓN
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_cap"
+                                placeholder="Nombre"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_cap"
+                                placeholder="Firma"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_cap" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            EL RESPONSABLE DE EVALUACIÓN DEL DESEMPEÑO CERTIFICA QUE AL SERVIDOR SALIENTE:
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_eval" value="si" required></td>
+                        <td rowspan="2" colspan="3" class="txt-center">SE APLICÓ LA EVALUACIÓN DEL DESEMPEÑO DEL AÑO EN
+                            CURSO</td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_eval"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_eval"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_eval" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            EL RESPONSABLE DE VIAJES AL EXTERIOR CERTIFICA QUE EL SERVIDOR SALIENTE:
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_viajes" value="si" required></td>
+                        <td rowspan="2" colspan="3" class="txt-center">REALIZÓ LA DEVENGACIÓN Y/O CAPACITACIÓN DE LOS
+                            VIAJES REALIZADOS</td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_viajes"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_viajes"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_viajes" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            EL RESPONSABLE DEL SISTEMA (SIITH) CERTIFICA QUE EL SERVIDOR SALIENTE:
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_siith" value="si" required></td>
+                        <td rowspan="2" colspan="3" class="txt-center">FUE DESVINCULADO DEL PUESTO QUE RENUNCIA</td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_siith"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_siith"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_siith" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="txt-center" onclick="marcarPregunta(this)">
+                            DÍAS ACUMULADOS VACACIONES: <input type="number" class="input-inline" name="dias_vac"
+                                placeholder="0" min="0">
+                        </td>
+                        <td colspan="5" class="txt-left align-top">
+                            <div class="celda-compuesta">
+                                <span>NÚMERO DE CERTIFICADO EMITIDO:</span>
+                                <input type="text" class="input-full" name="cert_vacaciones"
+                                    placeholder="Ej: CERT-2026-001">
+                            </div>
+                        </td>
+                        <td class="p-0"><input type="text" class="input-full" name="resp_vac"></td>
+                        <td class="p-0"><input type="text" class="input-full" name="firma_vac"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            ENTREGA CONSTANCIA Y DECLARACION JURAMENTADA DE FIN DE GESTIÓN
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_const" value="si" required></td>
+                        <td rowspan="2" colspan="3" class="txt-left align-top">
+                            <div class="celda-compuesta">
+                                <span>NÚMERO DE DECLARACIÓN JURAMENTADA:</span>
+                                <input type="text" class="input-full" name="decl_jur">
+                            </div>
+                        </td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_const"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_const"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_const" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            ENTREGA CREDENCIAL INSTITUCIONAL, PORTA CREDENCIAL Y COLGANTE
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_cred" value="si" required></td>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            ENTREGA COPIA DE INFORMACION DE ACTIVIDADES Y RESPALDOS (CD)
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_cd" value="si" required></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_cred"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_cred"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_cred" value="no"></td>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_cd" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            ACTA DE BIENES DEL CUSTODIO
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_bienes" value="si" required></td>
+                        <td rowspan="2" class="txt-center" onclick="marcarPregunta(this)">
+                            ENTREGA ROPA DE TRABAJO O EQUIPO DE PROTECCION
+                        </td>
+                        <td class="txt-center negrita">SI</td>
+                        <td class="celda-radio"><input type="radio" name="rh_ropa" value="si" required></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="resp_bienes"></td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_bienes"></td>
+                    </tr>
+                    <tr>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_bienes" value="no"></td>
+                        <td class="txt-center negrita">NO</td>
+                        <td class="celda-radio"><input type="radio" name="rh_ropa" value="no"></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="6" class="txt-left p-0">
+                            <div class="director-wrapper">
+                                <span class="negrita">NOMBRE DE/LA DIRECTOR/A ADMINISTRACIÓN DE RECURSOS HUMANOS</span>
+                                <input type="text" class="input-full input-line" name="dir_nombre"
+                                    placeholder="Nombre completo">
+                            </div>
+                        </td>
+                        <td colspan="2" class="txt-left p-0">
+                            <div class="director-wrapper">
+                                <span class="negrita">FIRMA</span>
+                                <input type="text" class="input-full input-line" name="dir_firma" placeholder="Firma">
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR RRHH</button>
+            </div>
+        </form>
+        <br>
+
+        <form id="formRecepcion" onsubmit="validarEnvio(event)" novalidate>
+            <table class="tabla-recepcion">
+                <thead>
+                    <tr>
+                        <th colspan="4" class="titulo-seccion" onclick="marcarPregunta(this)">
+                            DIRECCIÓN DE ADMINISTRACIÓN DE RECURSOS HUMANOS - RECEPCIÓN DE DOCUMENTOS
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="txt-center text-sm negrita" onclick="marcarPregunta(this)">FECHA DE ENTREGA DEL PAZ Y
+                            SALVO</td>
+                        <td class="p-0"><input type="date" class="input-full" name="fecha_entrega" required></td>
+                        <td class="txt-center text-sm negrita" onclick="marcarPregunta(this)">No. HOJAS RECIBIDAS</td>
+                        <td class="p-0"><input type="number" class="input-full" name="num_hojas" required min="1"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="txt-center text-sm negrita" onclick="marcarPregunta(this)">NOMBRE SERVIDOR/A QUIEN
+                            RECIBE</td>
+                        <td class="p-0"><input type="text" class="input-full" name="nombre_recibe" required
+                                placeholder="Nombre Completo"></td>
+
+                        <td rowspan="2" class="txt-center negrita text-sm header-firma" onclick="marcarPregunta(this)">
+                            FIRMA</td>
+                        <td rowspan="2" class="p-0"><input type="text" class="input-full" name="firma_recibe"
+                                placeholder="Firma digital/física"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="txt-center text-sm negrita" onclick="marcarPregunta(this)">CARGO SERVIDOR/A QUIEN
+                            RECIBE</td>
+                        <td class="p-0"><input type="text" class="input-full" name="cargo_recibe" required
+                                placeholder="Puesto Institucional"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">VALIDAR RECEPCIÓN</button>
+            </div>
+        </form>
+        <br>
+
+        <form id="formAutorizacion" novalidate>
+
+            <div class="seccion-autorizacion" onclick="marcarPregunta(this)">
+                <div class="titulo-autorizacion">
+                    AUTORIZACIÓN
+                </div>
+                <div class="cuerpo-autorizacion">
+                    <p>
+                        Conforme lo establecido en el artículo 110 del Reglamento a la Ley Orgánica de Servicio Público
+                        (LOSEP), quién suscribe el presente formulario de "paz y salvo" para la liquidación de haberes
+                        que me corresponde, <strong>AUTORIZO</strong> a la <strong>DIRECCIÓN ADMINISTRATIVA
+                            FINANCIERA</strong> del INAMHI, para que efectúe los descuentos detallados en el presente
+                        documento por reintegro y/o recuperación de valores, bienes y/o especies que se hayan encontrado
+                        a mi cargo y no hayan sido devueltos en las condiciones recibidas, <strong>los mismos que serán
+                            DESCONTADOS a través de mi rol de pagos y/o liquidación de haberes.</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="seccion-firma-final">
+                <div class="bloque-firma">
+
+                    <div id="selloFirmaEC" class="sello-firma-ec hidden">
+                        <div class="firma-detalle">
+                            <span class="firma-titulo">Firmado electrónicamente por:</span>
+                            <div class="firma-nombre" id="displayNombre">NOMBRE DEL SERVIDOR</div>
+                            <div class="firma-extra" id="displayFecha"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-container no-print" id="inputFirmaWrapper">
+                        <input type="text" id="firma_saliente" name="firma_saliente" class="input-firma" required
+                            placeholder="Escriba su nombre completo">
+                        <div class="linea-neon"></div>
+                        <label class="etiqueta-firma" for="firma_saliente">FIRMA DEL SERVIDOR SALIENTE (FIRMA
+                            EC)</label>
+                    </div>
+
+                    <div class="bloque-cc">
+                        <label class="etiqueta-cc" for="cc_saliente">C.C:</label>
+                        <input type="text" id="cc_saliente" name="cc_saliente" class="input-cc" required maxlength="10"
+                            placeholder="0000000000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-actions no-print">
+                <button type="submit" class="btn-submit">GENERAR FIRMA Y FINALIZAR</button>
+            </div>
+        </form>
+
+    </div>
+    
+    <script src="scripts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+
+</html>
